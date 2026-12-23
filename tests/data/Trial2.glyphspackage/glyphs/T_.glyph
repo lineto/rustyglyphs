@@ -1,0 +1,50 @@
+{
+glyphname = T;
+layers = (
+{
+anchors = (
+{
+name = top;
+position = "{280, 700}";
+}
+);
+layerId = m01;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"510 0 LINE",
+"510 700 LINE",
+"50 700 LINE"
+);
+}
+);
+width = 560;
+},
+{
+anchors = (
+{
+name = top;
+position = "{280, 700}";
+}
+);
+layerId = m02;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"530 0 LINE",
+"530 700 LINE",
+"50 700 LINE"
+);
+}
+);
+width = 580;
+}
+);
+leftKerningGroup = T;
+rightKerningGroup = T;
+unicode = 0054;
+}

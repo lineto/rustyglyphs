@@ -1,0 +1,50 @@
+{
+glyphname = o;
+layers = (
+{
+anchors = (
+{
+name = top;
+position = "{260, 500}";
+}
+);
+layerId = m01;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"470 0 LINE",
+"470 500 LINE",
+"50 500 LINE"
+);
+}
+);
+width = 520;
+},
+{
+anchors = (
+{
+name = top;
+position = "{260, 500}";
+}
+);
+layerId = m02;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"490 0 LINE",
+"490 500 LINE",
+"50 500 LINE"
+);
+}
+);
+width = 540;
+}
+);
+leftKerningGroup = o;
+rightKerningGroup = o;
+unicode = 006F;
+}

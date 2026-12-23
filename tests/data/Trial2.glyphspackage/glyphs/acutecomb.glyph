@@ -1,0 +1,48 @@
+{
+glyphname = acutecomb;
+layers = (
+{
+anchors = (
+{
+name = _top;
+position = "{100, 500}";
+}
+);
+layerId = m01;
+paths = (
+{
+closed = 1;
+nodes = (
+"60 550 LINE",
+"140 550 LINE",
+"140 650 LINE",
+"60 650 LINE"
+);
+}
+);
+width = 200;
+},
+{
+anchors = (
+{
+name = _top;
+position = "{100, 500}";
+}
+);
+layerId = m02;
+paths = (
+{
+closed = 1;
+nodes = (
+"60 550 LINE",
+"140 550 LINE",
+"140 650 LINE",
+"60 650 LINE"
+);
+}
+);
+width = 200;
+}
+);
+unicode = 0301;
+}

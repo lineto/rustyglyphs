@@ -1,0 +1,28 @@
+{
+kerningLTR = {
+m01 = {
+"@MMK_L_A" = {
+"@MMK_R_V" = -80;
+T = -60;
+};
+"@MMK_L_T" = {
+"@MMK_R_o" = -70;
+};
+Aacute = {
+"@MMK_R_V" = -40;
+};
+};
+m02 = {
+"@MMK_L_A" = {
+"@MMK_R_V" = -160;
+T = -120;
+};
+"@MMK_L_T" = {
+"@MMK_R_o" = -140;
+};
+Aacute = {
+"@MMK_R_V" = -80;
+};
+};
+};
+}

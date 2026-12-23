@@ -1,0 +1,457 @@
+{
+.appVersion = "4202";
+classes = (
+{
+code = "A Aacute";
+name = Caps;
+}
+);
+customParameters = (
+{
+name = glyphOrder;
+value = (
+A,
+V
+);
+},
+{
+name = Axes;
+value = (
+{
+Name = Weight;
+Tag = wght;
+}
+);
+},
+{
+name = note;
+value = "Our own test font";
+}
+);
+date = "2026-12-23 12:00:00 +0000";
+familyName = Trial;
+featurePrefixes = (
+{
+code = "languagesystem DFLT dflt;";
+name = Languagesystems;
+}
+);
+features = (
+{
+code = "sub A by V;";
+name = ss01;
+}
+);
+fontMaster = (
+{
+ascender = 800;
+capHeight = 700;
+descender = -200;
+id = m01;
+weight = Light;
+weightValue = 300;
+xHeight = 500;
+},
+{
+ascender = 800;
+capHeight = 700;
+descender = -200;
+id = m02;
+weight = Bold;
+weightValue = 700;
+xHeight = 500;
+}
+);
+glyphs = (
+{
+glyphname = A;
+layers = (
+{
+anchors = (
+{
+name = top;
+position = "{300, 700}";
+}
+);
+layerId = m01;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"550 0 LINE",
+"550 700 LINE",
+"50 700 LINE"
+);
+}
+);
+width = 600;
+},
+{
+anchors = (
+{
+name = top;
+position = "{300, 700}";
+}
+);
+layerId = m02;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"570 0 LINE",
+"570 700 LINE",
+"50 700 LINE"
+);
+}
+);
+width = 620;
+}
+);
+leftKerningGroup = A;
+rightKerningGroup = A;
+unicode = 0041;
+},
+{
+glyphname = V;
+layers = (
+{
+anchors = (
+{
+name = top;
+position = "{290, 700}";
+}
+);
+layerId = m01;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"530 0 LINE",
+"530 700 LINE",
+"50 700 LINE"
+);
+}
+);
+width = 580;
+},
+{
+anchors = (
+{
+name = top;
+position = "{290, 700}";
+}
+);
+layerId = m02;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"550 0 LINE",
+"550 700 LINE",
+"50 700 LINE"
+);
+}
+);
+width = 600;
+}
+);
+leftKerningGroup = V;
+rightKerningGroup = V;
+unicode = 0056;
+},
+{
+glyphname = T;
+layers = (
+{
+anchors = (
+{
+name = top;
+position = "{280, 700}";
+}
+);
+layerId = m01;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"510 0 LINE",
+"510 700 LINE",
+"50 700 LINE"
+);
+}
+);
+width = 560;
+},
+{
+anchors = (
+{
+name = top;
+position = "{280, 700}";
+}
+);
+layerId = m02;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"530 0 LINE",
+"530 700 LINE",
+"50 700 LINE"
+);
+}
+);
+width = 580;
+}
+);
+leftKerningGroup = T;
+rightKerningGroup = T;
+unicode = 0054;
+},
+{
+glyphname = o;
+layers = (
+{
+anchors = (
+{
+name = top;
+position = "{260, 500}";
+}
+);
+layerId = m01;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"470 0 LINE",
+"470 500 LINE",
+"50 500 LINE"
+);
+}
+);
+width = 520;
+},
+{
+anchors = (
+{
+name = top;
+position = "{260, 500}";
+}
+);
+layerId = m02;
+paths = (
+{
+closed = 1;
+nodes = (
+"50 0 LINE",
+"490 0 LINE",
+"490 500 LINE",
+"50 500 LINE"
+);
+}
+);
+width = 540;
+}
+);
+leftKerningGroup = o;
+rightKerningGroup = o;
+unicode = 006F;
+},
+{
+glyphname = acutecomb;
+layers = (
+{
+anchors = (
+{
+name = _top;
+position = "{100, 500}";
+}
+);
+layerId = m01;
+paths = (
+{
+closed = 1;
+nodes = (
+"60 550 LINE",
+"140 550 LINE",
+"140 650 LINE",
+"60 650 LINE"
+);
+}
+);
+width = 200;
+},
+{
+anchors = (
+{
+name = _top;
+position = "{100, 500}";
+}
+);
+layerId = m02;
+paths = (
+{
+closed = 1;
+nodes = (
+"60 550 LINE",
+"140 550 LINE",
+"140 650 LINE",
+"60 650 LINE"
+);
+}
+);
+width = 200;
+}
+);
+unicode = 0301;
+},
+{
+glyphname = Aacute;
+layers = (
+{
+components = (
+{
+name = A;
+},
+{
+name = acutecomb;
+transform = "{1, 0, 0, 1, 200, 200}";
+}
+);
+layerId = m01;
+width = 600;
+},
+{
+components = (
+{
+name = A;
+},
+{
+name = acutecomb;
+transform = "{1, 0, 0, 1, 200, 200}";
+}
+);
+layerId = m02;
+width = 620;
+}
+);
+leftKerningGroup = A;
+rightKerningGroup = A;
+unicode = 00C1;
+},
+{
+glyphname = flipped.test;
+layers = (
+{
+components = (
+{
+alignment = -1;
+name = A;
+transform = "{-1, 0, 0, 1, 600, 0}";
+},
+{
+alignment = -1;
+name = o;
+transform = "{0.5, 0, 0, 0.5, 30, 10}";
+}
+);
+guideLines = (
+{
+angle = 90;
+position = "{100, 0}";
+}
+);
+layerId = m01;
+width = 600;
+},
+{
+components = (
+{
+alignment = -1;
+name = A;
+transform = "{-1, 0, 0, 1, 600, 0}";
+},
+{
+alignment = -1;
+name = o;
+transform = "{0.5, 0, 0, 0.5, 30, 10}";
+}
+);
+guideLines = (
+{
+angle = 90;
+position = "{100, 0}";
+}
+);
+layerId = m02;
+width = 600;
+}
+);
+note = "a note; with { signs }";
+},
+{
+glyphname = space;
+layers = (
+{
+layerId = m01;
+width = 250;
+},
+{
+layerId = m02;
+width = 250;
+}
+);
+unicode = 0020;
+}
+);
+instances = (
+{
+interpolationWeight = 400;
+instanceInterpolations = {
+m01 = 0.75;
+m02 = 0.25;
+};
+name = Regular;
+}
+);
+kerning = {
+m01 = {
+"@MMK_L_A" = {
+"@MMK_R_V" = -80;
+T = -60;
+};
+"@MMK_L_T" = {
+"@MMK_R_o" = -70;
+};
+Aacute = {
+"@MMK_R_V" = -40;
+};
+};
+m02 = {
+"@MMK_L_A" = {
+"@MMK_R_V" = -160;
+T = -120;
+};
+"@MMK_L_T" = {
+"@MMK_R_o" = -140;
+};
+Aacute = {
+"@MMK_R_V" = -80;
+};
+};
+};
+unitsPerEm = 1000;
+userData = {
+com.lineto.test = {
+kept = 1;
+};
+};
+versionMajor = 1;
+versionMinor = 0;
+}

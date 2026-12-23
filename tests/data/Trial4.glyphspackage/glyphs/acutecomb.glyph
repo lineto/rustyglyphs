@@ -1,0 +1,48 @@
+{
+glyphname = acutecomb;
+layers = (
+{
+anchors = (
+{
+name = _top;
+pos = (100,500);
+},
+);
+layerId = m01;
+shapes = (
+{
+closed = 1;
+nodes = (
+(60,550,l),
+(140,550,l),
+(140,650,l),
+(60,650,l),
+);
+},
+);
+width = 200;
+},
+{
+anchors = (
+{
+name = _top;
+pos = (100,500);
+},
+);
+layerId = m02;
+shapes = (
+{
+closed = 1;
+nodes = (
+(60,550,l),
+(140,550,l),
+(140,650,l),
+(60,650,l),
+);
+},
+);
+width = 200;
+},
+);
+unicode = 769;
+}

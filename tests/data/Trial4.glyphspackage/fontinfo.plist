@@ -1,0 +1,141 @@
+{
+.appVersion = "4202";
+.formatVersion = 4;
+axes = (
+{
+name = Weight;
+tag = wght;
+},
+);
+classes = (
+{
+file = "@Caps.fea";
+name = Caps;
+},
+);
+customParameters = (
+{
+name = glyphOrder;
+value = (
+A,
+V,
+);
+},
+);
+date = "2026-12-23 12:00:00 +0000";
+featurePrefixes = (
+{
+file = _Languagesystems.fea;
+name = Languagesystems;
+},
+);
+features = (
+{
+file = ss01.fea;
+tag = ss01;
+},
+);
+fontMaster = (
+{
+axesValues = (
+300,
+);
+id = m01;
+metricValues = (
+{
+pos = 800;
+},
+{
+pos = 700;
+},
+{
+pos = 500;
+},
+{
+pos = -200;
+},
+);
+name = Light;
+},
+{
+axesValues = (
+700,
+);
+id = m02;
+metricValues = (
+{
+pos = 800;
+},
+{
+pos = 700;
+},
+{
+pos = 500;
+},
+{
+pos = -200;
+},
+);
+name = Bold;
+},
+);
+instances = (
+{
+axesValues = (
+400,
+);
+id = "52AD16AD-EB28-49DF-B4EF-24421F98943E";
+instanceInterpolations = {
+m01 = 0.75;
+m02 = 0.25;
+};
+properties = (
+{
+key = styleNames;
+values = (
+{
+language = dflt;
+value = Regular;
+},
+);
+},
+);
+},
+);
+metrics = (
+{
+type = ascender;
+},
+{
+type = "cap height";
+},
+{
+type = "x-height";
+},
+{
+type = descender;
+},
+);
+properties = (
+{
+key = familyNames;
+values = (
+{
+language = dflt;
+value = Trial;
+},
+);
+},
+);
+settings = {
+colorSpace = "apple-rgb";
+};
+unitsPerEm = 1000;
+userData = {
+com.lineto.test = {
+kept = 1;
+};
+};
+versionMajor = 1;
+versionMinor = 0;
+}

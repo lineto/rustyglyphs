@@ -1,0 +1,50 @@
+{
+glyphname = flipped.test;
+layers = (
+{
+components = (
+{
+alignment = -1;
+name = A;
+transform = "{-1, 0, 0, 1, 600, 0}";
+},
+{
+alignment = -1;
+name = o;
+transform = "{0.5, 0, 0, 0.5, 30, 10}";
+}
+);
+guideLines = (
+{
+angle = 90;
+position = "{100, 0}";
+}
+);
+layerId = m01;
+width = 600;
+},
+{
+components = (
+{
+alignment = -1;
+name = A;
+transform = "{-1, 0, 0, 1, 600, 0}";
+},
+{
+alignment = -1;
+name = o;
+transform = "{0.5, 0, 0, 0.5, 30, 10}";
+}
+);
+guideLines = (
+{
+angle = 90;
+position = "{100, 0}";
+}
+);
+layerId = m02;
+width = 600;
+}
+);
+note = "a note; with { signs }";
+}

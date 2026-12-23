@@ -1,0 +1,109 @@
+{
+.appVersion = "4202";
+classes = (
+{
+code = "A Aacute";
+name = Caps;
+}
+);
+customParameters = (
+{
+name = glyphOrder;
+value = (
+A,
+V
+);
+},
+{
+name = Axes;
+value = (
+{
+Name = Weight;
+Tag = wght;
+}
+);
+},
+{
+name = note;
+value = "Our own test font";
+}
+);
+date = "2026-12-23 12:00:00 +0000";
+familyName = Trial;
+featurePrefixes = (
+{
+code = "languagesystem DFLT dflt;";
+name = Languagesystems;
+}
+);
+features = (
+{
+code = "sub A by V;";
+name = ss01;
+}
+);
+fontMaster = (
+{
+ascender = 800;
+capHeight = 700;
+descender = -200;
+id = m01;
+weight = Light;
+weightValue = 300;
+xHeight = 500;
+},
+{
+ascender = 800;
+capHeight = 700;
+descender = -200;
+id = m02;
+weight = Bold;
+weightValue = 700;
+xHeight = 500;
+}
+);
+instances = (
+{
+interpolationWeight = 400;
+instanceInterpolations = {
+m01 = 0.75;
+m02 = 0.25;
+};
+name = Regular;
+}
+);
+kerning = {
+m01 = {
+"@MMK_L_A" = {
+"@MMK_R_V" = -80;
+T = -60;
+};
+"@MMK_L_T" = {
+"@MMK_R_o" = -70;
+};
+Aacute = {
+"@MMK_R_V" = -40;
+};
+};
+m02 = {
+"@MMK_L_A" = {
+"@MMK_R_V" = -160;
+T = -120;
+};
+"@MMK_L_T" = {
+"@MMK_R_o" = -140;
+};
+Aacute = {
+"@MMK_R_V" = -80;
+};
+};
+};
+unitsPerEm = 1000;
+userData = {
+com.lineto.test = {
+kept = 1;
+};
+};
+versionMajor = 1;
+versionMinor = 0;
+}

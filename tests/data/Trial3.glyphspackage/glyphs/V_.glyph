@@ -1,0 +1,50 @@
+{
+glyphname = V;
+kernLeft = V;
+kernRight = V;
+layers = (
+{
+anchors = (
+{
+name = top;
+pos = (290,700);
+}
+);
+layerId = m01;
+shapes = (
+{
+closed = 1;
+nodes = (
+(50,0,l),
+(530,0,l),
+(530,700,l),
+(50,700,l)
+);
+}
+);
+width = 580;
+},
+{
+anchors = (
+{
+name = top;
+pos = (290,700);
+}
+);
+layerId = m02;
+shapes = (
+{
+closed = 1;
+nodes = (
+(50,0,l),
+(550,0,l),
+(550,700,l),
+(50,700,l)
+);
+}
+);
+width = 600;
+}
+);
+unicode = 86;
+}

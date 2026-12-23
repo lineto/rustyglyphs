@@ -1,0 +1,54 @@
+{
+glyphname = flipped.test;
+layers = (
+{
+guides = (
+{
+angle = 90;
+pos = (100,0);
+}
+);
+layerId = m01;
+shapes = (
+{
+alignment = -1;
+pos = (600,0);
+ref = A;
+scale = (-1,1);
+},
+{
+alignment = -1;
+pos = (30,10);
+ref = o;
+scale = (0.5,0.5);
+}
+);
+width = 600;
+},
+{
+guides = (
+{
+angle = 90;
+pos = (100,0);
+}
+);
+layerId = m02;
+shapes = (
+{
+alignment = -1;
+pos = (600,0);
+ref = A;
+scale = (-1,1);
+},
+{
+alignment = -1;
+pos = (30,10);
+ref = o;
+scale = (0.5,0.5);
+}
+);
+width = 600;
+}
+);
+note = "a note; with { signs }";
+}
