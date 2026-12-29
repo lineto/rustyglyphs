@@ -541,3 +541,62 @@ fn reads_escaped_names() {
     let text = "{\nfamilyName = \"a\\\"b\\\\c\\U00e9\\UD83D\\UDE00\\101\nd\";\n}";
     assert_eq!(Glyphs::parse(text).unwrap().font().unwrap().family, "a\"b\\cé😀A\nd");
 }
+
+#[test]
+fn an_empty_code_point_is_none() {
+    for unicode in ["\"\"", "()"] {
+        let glyph = glyph_of("").replace("layers = (", &format!("unicode = {unicode};\nlayers = ("));
+        assert_eq!(Glyphs::parse(&font_of(&glyph)).unwrap().font().unwrap().glyphs[0].unicodes, []);
+    }
+}
+
+#[test]
+fn refuses_aligned_shapes_it_cannot_move() {
+    for shape in [
+        "{\nnodes = (\n(0,0,cR,{\nhoi = {\nwght = {\nip = (1,2);\n};\n};\n})\n);\n}",
+        "{\nnew = 1;\norientation = 1;\n}",
+    ] {
+        let mut file = Glyphs::parse(&font_of(&glyph_of(&format!("shapes = (\n{shape}\n);\n")))).unwrap();
+        let before = text(&file);
+        // Both hang on the right side, which moves only with the advance:
+        let result = file.space(&[spacing("a", "m01", 0.0, 5.0)]);
+        assert!(matches!(result, Err(Error::Unsupported { .. })), "{shape}: {result:?}");
+        assert_eq!(text(&file), before);
+        file.space(&[spacing("a", "m01", 5.0, -5.0)]).unwrap_err();
+    }
+}
+
+#[test]
+fn a_component_between_masters_that_move_apart_is_not_guessed_at() {
+    let layer = |id: &str, extra: &str, shape: &str| {
+        format!("{{\n{extra}layerId = {id};\nshapes = (\n{shape}\n);\nwidth = 500;\n}}")
+    };
+    let glyph = |name: &str, layers: &[String]| format!("{{\nglyphname = {name};\nlayers = (\n{}\n);\n}}", layers.join(",\n"));
+    let outline = "{\nclosed = 1;\nnodes = (\n(0,0,l)\n);\n}";
+    let base = glyph("a", &[layer("m01", "", outline), layer("m02", "", outline)]);
+    let spaced = |extra: &str, bold: f64| {
+        let shape = "{\nref = a;\n}";
+        let extra = format!("associatedMasterId = m01;\n{extra}");
+        let composite = glyph("b", &[layer("m01", "", shape), layer("m02", "", shape), layer("other", &extra, shape)]);
+        let mut file = Glyphs::parse(&font_of(&format!("{base},\n{composite}"))).unwrap();
+        file.space(&[spacing("a", "m01", 10.0, 0.0), spacing("a", "m02", bold, 0.0)])?;
+        Ok(self::layer(&file.font().unwrap(), "b", "other").shapes[0].transform.x_offset)
+    };
+    let brace = "attr = {\ncoordinates = (\n500\n);\n};\n";
+    assert!(matches!(spaced(brace, 30.0), Err(Error::Unsupported { glyph, .. }) if glyph == "b"));
+    assert_eq!(spaced(brace, 10.0), Ok(-10.0));
+    // A layer that takes the place of its master shows the master of the base:
+    assert_eq!(spaced("attr = {\naxisRules = (\n{\nmin = 500;\n}\n);\n};\n", 30.0), Ok(-10.0));
+}
+
+#[test]
+fn kerning_that_stands_twice_is_not_guessed_at() {
+    for held in ["{\na = {\nb = 1;\nb = 2;\n};\n}", "{\na = {\nb = 1;\n};\na = {\nc = 2;\n};\n}"] {
+        let before = font_of("").replace("glyphs = (", &format!("kerningLTR = {{\nm01 = {held};\n}};\nglyphs = ("));
+        let mut file = Glyphs::parse(&before).unwrap();
+        for pairs in [Pairs::new(), [(("a".into(), "b".into()), 3.0)].into()] {
+            assert!(matches!(file.set_kerning("m01", &pairs), Err(Error::Malformed(_))), "{held}");
+            assert_eq!(text(&file), before);
+        }
+    }
+}

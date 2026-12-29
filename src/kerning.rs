@@ -1,6 +1,6 @@
 //! The kerning of a master.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
 
 use crate::edits::Edits;
 use crate::format::Version;
@@ -30,7 +30,11 @@ pub(crate) fn edits(file: &File, version: Version, master: &str, new: &Pairs) ->
     let mut edits = Edits::default();
     let (text, key) = (file.text.as_str(), version.kerning());
     let masters = file.root.get(key);
-    match (masters, masters.and_then(|masters| masters.get(master))) {
+    let held = masters.and_then(|masters| masters.get(master));
+    if held.is_some_and(|held| has_doubles(held) || held.entries().iter().any(|first| has_doubles(&first.value))) {
+        return Err(Error::Malformed(format!("the kerning of {master} names a glyph or group twice")));
+    }
+    match (masters, held) {
         (_, Some(held)) if rows.is_empty() && held.entries().iter().all(is_empty) => {}
         (Some(masters), Some(_)) if rows.is_empty() => match masters.entries().len() {
             1 => edits.remove(&file.root, key),
@@ -47,6 +51,12 @@ pub(crate) fn edits(file: &File, version: Version, master: &str, new: &Pairs) ->
 /// Glyphs leaves rows without a value behind, which are no reason for an edit.
 fn is_empty(row: &Entry) -> bool {
     row.value.entries().is_empty()
+}
+
+/// Whether a name stands twice, so that it isn't clear which one holds.
+fn has_doubles(dict: &Node) -> bool {
+    let mut seen = HashSet::new();
+    !dict.entries().iter().all(|entry| seen.insert(&entry.key))
 }
 
 fn change(edits: &mut Edits, text: &str, held: &Node, rows: &BTreeMap<&str, BTreeMap<&str, f64>>) -> Result<(), Error> {
