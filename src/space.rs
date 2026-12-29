@@ -81,6 +81,12 @@ fn place(layer: &Node) -> Option<Vec<&str>> {
     Some(out).filter(|out| !out.is_empty())
 }
 
+/// Whether a layer stands at a place of its own on the axes.
+fn is_between(layer: &Node) -> bool {
+    let has_place = layer.get("attr").is_some_and(|attr| attr.get("coordinates").is_some());
+    has_place || layer.text("name").is_some_and(|name| name.contains('{'))
+}
+
 struct Spacer<'a> {
     version: Version,
     layers: HashMap<&'a str, &'a [Node]>,
@@ -110,7 +116,7 @@ impl<'a> Spacer<'a> {
                 self.component(shape, layer, edges, writer)?;
             } else if shape.get("imagePath").is_some() || shape.get("imageURL").is_some() {
                 writer.position(shape, "pos", edges.shift(aligned(shape)), 0.0)?;
-            } else if shape.get("groupId").is_none() && edges.is_moved() {
+            } else if shape.get("groupId").is_none() && edges.shift(aligned(shape)) != 0.0 {
                 return Err(writer.unsupported("a shape of an unknown kind"));
             }
         }
@@ -128,7 +134,7 @@ impl<'a> Spacer<'a> {
 
     /// Move a component, and also back by the change of its glyph.
     fn component(&self, node: &Node, layer: &Node, edges: Edges, writer: &mut Writer) -> Result<(), Error> {
-        let base = self.change_of(node, layer);
+        let base = self.change_of(node, layer, writer)?;
         // The glyph of a component moves inside the transform:
         let transform = transform(node, self.version)?;
         let x = edges.shift(aligned(node)) - transform.x_scale * base;
@@ -136,15 +142,23 @@ impl<'a> Spacer<'a> {
     }
 
     /// The left change of the layer that a component in `layer` shows.
-    fn change_of(&self, component: &Node, layer: &Node) -> f64 {
+    fn change_of(&self, component: &Node, layer: &Node, writer: &Writer) -> Result<f64, Error> {
         let glyph = component.text(self.version.component()).unwrap_or_default();
-        let Some(changes) = self.changes.get(glyph) else { return 0.0 };
+        let Some(changes) = self.changes.get(glyph) else { return Ok(0.0) };
         let master = component.text("masterId").unwrap_or_else(|| master(layer));
         let place = place(layer);
         let same = self.layers[glyph].iter().find(|base| {
             place.is_some() && self::master(base) == master && self::place(base) == place
         });
-        changes.get(same.map_or(master, id)).map_or(0.0, |(left, _)| *left)
+        let left = |id: &str| changes.get(id).map_or(0.0, |(left, _)| *left);
+        // Between the masters, Glyphs interpolates a base without that layer:
+        if same.is_none() && component.get("masterId").is_none() && is_between(layer) {
+            let mut drawn = self.layers[glyph].iter().filter(|base| self::master(base) == id(base) || is_between(base));
+            if drawn.any(|base| left(id(base)) != left(master)) {
+                return Err(writer.unsupported("a component of a glyph without the same layer"));
+            }
+        }
+        Ok(left(same.map_or(master, id)))
     }
 }
 
@@ -156,10 +170,6 @@ struct Edges {
 }
 
 impl Edges {
-    fn is_moved(self) -> bool {
-        self.left != 0.0
-    }
-
     /// How much an x changes that is counted from a part of the advance.
     fn shift(self, aligned: f64) -> f64 {
         self.left - aligned * (self.left + self.right)
@@ -189,10 +199,11 @@ impl Writer<'_> {
         }
         let kind = node.items().get(2).and_then(Node::as_str).unwrap_or_default();
         let hoi = node.items().get(3).and_then(|attr| attr.get("hoi"));
-        if edges.is_moved() && hoi.is_some_and(|hoi| hoi.entries().iter().any(|axis| axis.value.get("ip").is_some())) {
+        let x = edges.shift(aligned_node(kind));
+        if x != 0.0 && hoi.is_some_and(|hoi| hoi.entries().iter().any(|axis| axis.value.get("ip").is_some())) {
             return Err(self.unsupported("a higher-order interpolation point"));
         }
-        self.add(node.items().first(), edges.shift(aligned_node(kind)))
+        self.add(node.items().first(), x)
     }
 
     /// Move a component or an image, which has a transform in version 2.

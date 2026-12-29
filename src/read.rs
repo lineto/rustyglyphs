@@ -170,7 +170,7 @@ fn unicodes(node: &Node, version: Version) -> Result<Vec<u32>, Error> {
     let value = |text: &str| {
         u32::from_str_radix(text.trim(), radix).map_err(|_| Error::Malformed(format!("Unicode value {text}")))
     };
-    values.into_iter().map(value).collect()
+    values.into_iter().filter(|text| !text.trim().is_empty()).map(value).collect()
 }
 
 fn has_linked_metrics(node: &Node, version: Version) -> bool {
